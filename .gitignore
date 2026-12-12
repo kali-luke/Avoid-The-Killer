@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-server/
+
+# Environment & logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+
+# Unrelated local docs
+outbound_spec_bot_prompts_template.md
+t3_code_starter_repo_prompt.md
+zero_to_outbound_master_playbook.md

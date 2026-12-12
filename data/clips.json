@@ -1,0 +1,382 @@
+[
+  {
+    "id": "sports-redbull-stratos-01",
+    "title": "Red Bull: Felix Baumgartner's Space Jump",
+    "youtubeId": "FHtvDA0W34I",
+    "startSeconds": 15,
+    "endSeconds": 32,
+    "prompt": "Name something visible in this jump from the edge of space",
+    "hint": "Look at the capsule, suit, and Earth below",
+    "category": "Sports",
+    "tier": "wide",
+    "validAnswers": [
+      { "canonical": "Earth", "aliases": ["earth", "planet", "the earth", "world", "horizon"] },
+      { "canonical": "Space", "aliases": ["space", "outer space", "black sky", "sky", "atmosphere"] },
+      { "canonical": "Spacesuit", "aliases": ["spacesuit", "space suit", "suit", "white suit"] },
+      { "canonical": "Helmet", "aliases": ["helmet", "visor", "mask"] },
+      { "canonical": "Capsule", "aliases": ["capsule", "pod", "door", "ledge", "step", "spacecraft"] },
+      { "canonical": "Clouds", "aliases": ["clouds", "cloud", "white clouds"] },
+      { "canonical": "Blue Horizon", "aliases": ["blue", "blue glow", "curve", "blue sky"] },
+      { "canonical": "Red Bull Logo", "aliases": ["red bull", "logo", "red bull logo", "camera", "gopro"] }
+    ]
+  },
+  {
+    "id": "sports-macaskill-bike-02",
+    "title": "Red Bull: Danny MacAskill – Way Back Home",
+    "youtubeId": "Cj6ho1-G6tw",
+    "startSeconds": 45,
+    "endSeconds": 62,
+    "prompt": "Name something visible on the rider or his bicycle",
+    "hint": "Check his bike parts and riding gear",
+    "category": "Sports",
+    "tier": "medium",
+    "validAnswers": [
+      { "canonical": "Bicycle", "aliases": ["bicycle", "bike", "frame", "trials bike"] },
+      { "canonical": "Wheels", "aliases": ["wheels", "wheel", "tires", "tire", "tyres", "spokes"] },
+      { "canonical": "Helmet", "aliases": ["helmet", "red bull helmet"] },
+      { "canonical": "Handlebars", "aliases": ["handlebars", "handlebar", "bars", "grips", "brakes"] },
+      { "canonical": "Pedals", "aliases": ["pedals", "pedal", "chain", "gears"] },
+      { "canonical": "Jacket", "aliases": ["jacket", "shirt", "jersey", "gloves", "shoes", "clothes"] }
+    ]
+  },
+  {
+    "id": "sports-dude-perfect-pong-03",
+    "title": "Dude Perfect: Ping Pong Trick Shots 3",
+    "youtubeId": "UeG1ftTmLAg",
+    "startSeconds": 25,
+    "endSeconds": 40,
+    "prompt": "Name an object used in these ping pong trick shots",
+    "hint": "Tight 4-item trick-shot pool",
+    "category": "Sports",
+    "tier": "narrow",
+    "validAnswers": [
+      { "canonical": "Ping Pong Ball", "aliases": ["ping pong ball", "ball", "white ball", "orange ball", "ping pong"] },
+      { "canonical": "Paddle", "aliases": ["paddle", "racket", "racquet", "bat", "ping pong paddle"] },
+      { "canonical": "Cup", "aliases": ["cup", "cups", "solo cup", "red cup", "target", "bucket"] },
+      { "canonical": "Table", "aliases": ["table", "ping pong table", "net", "wall", "floor"] }
+    ]
+  },
+  {
+    "id": "film-big-buck-bunny-04",
+    "title": "Blender: Big Buck Bunny (4K)",
+    "youtubeId": "aqz-KE-bpKQ",
+    "startSeconds": 22,
+    "endSeconds": 40,
+    "prompt": "Name something in nature visible in this animated forest opening",
+    "hint": "Watch the sunny meadow closely",
+    "category": "Film & TV",
+    "tier": "wide",
+    "validAnswers": [
+      { "canonical": "Grass", "aliases": ["grass", "meadow", "field", "green grass"] },
+      { "canonical": "Trees", "aliases": ["trees", "tree", "forest", "woods", "leaves", "branches"] },
+      { "canonical": "Rabbit", "aliases": ["rabbit", "bunny", "big buck bunny", "buck"] },
+      { "canonical": "Sky", "aliases": ["sky", "blue sky"] },
+      { "canonical": "Sun", "aliases": ["sun", "sunlight", "sunshine", "light"] },
+      { "canonical": "Flowers", "aliases": ["flowers", "flower", "daisies", "plants"] },
+      { "canonical": "Butterfly", "aliases": ["butterfly", "butterflies", "bug", "insect"] },
+      { "canonical": "Bird", "aliases": ["bird", "birds"] },
+      { "canonical": "Clouds", "aliases": ["clouds", "cloud", "burrow", "hole"] }
+    ]
+  },
+  {
+    "id": "film-agent-327-05",
+    "title": "Blender Studio: Agent 327 – Operation Barbershop",
+    "youtubeId": "mN0zPOpADL4",
+    "startSeconds": 20,
+    "endSeconds": 38,
+    "prompt": "Name something you see inside this animated barbershop",
+    "hint": "Look around the shop and at the characters",
+    "category": "Film & TV",
+    "tier": "wide",
+    "validAnswers": [
+      { "canonical": "Barber Chair", "aliases": ["barber chair", "chair", "seat"] },
+      { "canonical": "Mirror", "aliases": ["mirror", "reflection"] },
+      { "canonical": "Scissors", "aliases": ["scissors", "razor", "blade", "shears", "comb"] },
+      { "canonical": "Towel", "aliases": ["towel", "cape", "apron", "cloth"] },
+      { "canonical": "Barber Pole", "aliases": ["barber pole", "pole", "sign", "window"] },
+      { "canonical": "Suit", "aliases": ["suit", "tie", "jacket", "coat"] },
+      { "canonical": "Glasses", "aliases": ["glasses", "sunglasses", "shades"] },
+      { "canonical": "Bottles", "aliases": ["bottles", "bottle", "sink", "shaving cream", "foam", "shelf"] }
+    ]
+  },
+  {
+    "id": "film-tears-of-steel-06",
+    "title": "Blender: Tears of Steel (Sci-Fi Bridge Scene)",
+    "youtubeId": "R6MlUcmOul8",
+    "startSeconds": 6,
+    "endSeconds": 22,
+    "prompt": "Name something visible on or around the bridge in this sci-fi scene",
+    "hint": "Watch the Amsterdam canal and the robotic hand",
+    "category": "Film & TV",
+    "tier": "medium",
+    "validAnswers": [
+      { "canonical": "Bridge", "aliases": ["bridge", "stone bridge", "railing"] },
+      { "canonical": "Water", "aliases": ["water", "canal", "river"] },
+      { "canonical": "Robot Hand", "aliases": ["robot hand", "robot", "metal hand", "cyborg", "prosthetic", "hand"] },
+      { "canonical": "Buildings", "aliases": ["buildings", "building", "houses", "city"] },
+      { "canonical": "Trees", "aliases": ["trees", "tree", "leaves", "plants"] },
+      { "canonical": "People", "aliases": ["people", "couple", "man", "woman", "jacket", "coat"] }
+    ]
+  },
+  {
+    "id": "film-sintel-snow-07",
+    "title": "Blender: Sintel (Snowy Mountain Opening)",
+    "youtubeId": "eRsGyueVLvQ",
+    "startSeconds": 8,
+    "endSeconds": 24,
+    "prompt": "Name something visible in this snowy fantasy opening",
+    "hint": "Tight 4-item blizzard scene",
+    "category": "Film & TV",
+    "tier": "narrow",
+    "validAnswers": [
+      { "canonical": "Snow", "aliases": ["snow", "blizzard", "storm", "wind", "ice"] },
+      { "canonical": "Mountain", "aliases": ["mountain", "mountains", "rocks", "cliff", "ground"] },
+      { "canonical": "Cloak", "aliases": ["cloak", "hood", "cape", "coat", "scarf"] },
+      { "canonical": "Staff", "aliases": ["staff", "stick", "spear", "pole", "weapon"] }
+    ]
+  },
+  {
+    "id": "music-rick-astley-08",
+    "title": "Rick Astley – Never Gonna Give You Up",
+    "youtubeId": "dQw4w9WgXcQ",
+    "startSeconds": 0,
+    "endSeconds": 18,
+    "prompt": "Name something Rick Astley or the dancers are wearing or standing near",
+    "hint": "You know the rules — and so do I",
+    "category": "Music",
+    "tier": "wide",
+    "validAnswers": [
+      { "canonical": "Jacket", "aliases": ["jacket", "coat", "trench coat", "blazer", "denim jacket"] },
+      { "canonical": "Striped Shirt", "aliases": ["striped shirt", "shirt", "stripes", "black and white shirt"] },
+      { "canonical": "Pants", "aliases": ["pants", "trousers", "jeans", "black pants"] },
+      { "canonical": "Shoes", "aliases": ["shoes", "shoe", "loafers", "boots", "feet"] },
+      { "canonical": "Brick Wall", "aliases": ["brick wall", "wall", "bricks", "fence", "bar"] },
+      { "canonical": "Bow Tie", "aliases": ["bow tie", "bowtie", "tie", "white shirt"] },
+      { "canonical": "Dress", "aliases": ["dress", "skirt", "pink dress", "sunglasses"] },
+      { "canonical": "Microphone", "aliases": ["microphone", "mic", "mic stand"] }
+    ]
+  },
+  {
+    "id": "music-gangnam-style-09",
+    "title": "PSY – GANGNAM STYLE",
+    "youtubeId": "9bZkp7q19f0",
+    "startSeconds": 0,
+    "endSeconds": 18,
+    "prompt": "Name something visible in the opening 18 seconds of Gangnam Style",
+    "hint": "From the beach lounger straight to the stable",
+    "category": "Music",
+    "tier": "medium",
+    "validAnswers": [
+      { "canonical": "Sunglasses", "aliases": ["sunglasses", "shades", "glasses"] },
+      { "canonical": "Horse", "aliases": ["horse", "horses", "pony"] },
+      { "canonical": "Suit", "aliases": ["suit", "tuxedo", "blue suit", "bow tie", "jacket"] },
+      { "canonical": "Beach Chair", "aliases": ["beach chair", "chair", "lounger", "umbrella", "sand"] },
+      { "canonical": "Stable", "aliases": ["stable", "barn", "hay", "straw", "stall"] },
+      { "canonical": "Kid", "aliases": ["kid", "boy", "child", "fan", "woman", "dancer"] }
+    ]
+  },
+  {
+    "id": "music-bohemian-rhapsody-10",
+    "title": "Queen – Bohemian Rhapsody",
+    "youtubeId": "fJ9rUzIMcZQ",
+    "startSeconds": 0,
+    "endSeconds": 18,
+    "prompt": "Name a visual detail from the iconic opening shot of Bohemian Rhapsody",
+    "hint": "Tight 4-detail classic rock opening",
+    "category": "Music",
+    "tier": "narrow",
+    "validAnswers": [
+      { "canonical": "Four Faces", "aliases": ["four faces", "faces", "face", "band", "queen", "singers", "freddie mercury"] },
+      { "canonical": "Spotlight", "aliases": ["spotlight", "light", "bright light", "glow", "lighting"] },
+      { "canonical": "Black Background", "aliases": ["black background", "black", "darkness", "shadow", "shadows", "dark"] },
+      { "canonical": "Long Hair", "aliases": ["long hair", "hair", "curly hair", "white clothes", "shirt"] }
+    ]
+  },
+  {
+    "id": "viral-david-dentist-11",
+    "title": "David After Dentist",
+    "youtubeId": "txqiwrbYGrs",
+    "startSeconds": 0,
+    "endSeconds": 18,
+    "prompt": "Name something visible inside the car in this viral clip",
+    "hint": "Is this real life?!",
+    "category": "Viral & Memes",
+    "tier": "wide",
+    "validAnswers": [
+      { "canonical": "Seatbelt", "aliases": ["seatbelt", "seat belt", "belt", "strap"] },
+      { "canonical": "Car Seat", "aliases": ["car seat", "seat", "headrest", "backseat"] },
+      { "canonical": "Window", "aliases": ["window", "car window", "glass", "door"] },
+      { "canonical": "T-Shirt", "aliases": ["t-shirt", "tshirt", "shirt", "blue shirt", "clothes"] },
+      { "canonical": "Boy", "aliases": ["boy", "kid", "child", "david", "face"] },
+      { "canonical": "Hand", "aliases": ["hand", "hands", "fingers", "arm"] },
+      { "canonical": "Hair", "aliases": ["hair", "blonde hair", "head"] },
+      { "canonical": "Car Interior", "aliases": ["car", "roof", "ceiling", "trees outside", "sunlight"] }
+    ]
+  },
+  {
+    "id": "viral-me-at-the-zoo-12",
+    "title": "Me at the zoo (First YouTube Video Ever)",
+    "youtubeId": "jNQXAC9IVRw",
+    "startSeconds": 0,
+    "endSeconds": 18,
+    "prompt": "Name something visible in YouTube's very first video",
+    "hint": "San Diego Zoo, April 2005",
+    "category": "Viral & Memes",
+    "tier": "medium",
+    "validAnswers": [
+      { "canonical": "Elephants", "aliases": ["elephants", "elephant", "trunk", "trunks"] },
+      { "canonical": "Jacket", "aliases": ["jacket", "red jacket", "black jacket", "zipper", "shirt"] },
+      { "canonical": "Fence", "aliases": ["fence", "railing", "rails", "bars", "gate"] },
+      { "canonical": "Trees", "aliases": ["trees", "tree", "plants", "bushes", "leaves", "grass"] },
+      { "canonical": "People", "aliases": ["people", "crowd", "visitors", "man", "jawed"] },
+      { "canonical": "Enclosure", "aliases": ["enclosure", "zoo", "dirt", "ground", "wall", "sky"] }
+    ]
+  },
+  {
+    "id": "viral-charlie-finger-13",
+    "title": "Charlie bit my finger – again!",
+    "youtubeId": "_OBlgSz8sSM",
+    "startSeconds": 12,
+    "endSeconds": 28,
+    "prompt": "Name a body part featured in this classic viral clip",
+    "hint": "Tight 4-option classic YouTube moment",
+    "category": "Viral & Memes",
+    "tier": "narrow",
+    "validAnswers": [
+      { "canonical": "Finger", "aliases": ["finger", "fingers", "thumb"] },
+      { "canonical": "Mouth", "aliases": ["mouth", "teeth", "lips", "bite"] },
+      { "canonical": "Hand", "aliases": ["hand", "hands", "arm"] },
+      { "canonical": "Eyes", "aliases": ["eyes", "eye", "face", "hair", "head"] }
+    ]
+  },
+  {
+    "id": "viral-dramatic-chipmunk-14",
+    "title": "Dramatic Chipmunk (Dramatic Look)",
+    "youtubeId": "y8Kyi0WNg40",
+    "startSeconds": 0,
+    "endSeconds": 5,
+    "prompt": "Name a colour visible on the animal in this legendary 5-second meme",
+    "hint": "Tight 3-colour endgame classic",
+    "category": "Viral & Memes",
+    "tier": "narrow",
+    "validAnswers": [
+      { "canonical": "Brown", "aliases": ["brown", "dark brown", "light brown"] },
+      { "canonical": "Tan", "aliases": ["tan", "beige", "cream", "white", "blonde"] },
+      { "canonical": "Black", "aliases": ["black", "grey", "gray", "dark"] }
+    ]
+  },
+  {
+    "id": "gaming-minecraft-trailer-15",
+    "title": "Official Minecraft Trailer",
+    "youtubeId": "MmB9b5njVbA",
+    "startSeconds": 5,
+    "endSeconds": 22,
+    "prompt": "Name a blocky feature or item visible in the Minecraft trailer",
+    "hint": "Everything is made of cubes!",
+    "category": "YouTube & Gaming",
+    "tier": "wide",
+    "validAnswers": [
+      { "canonical": "Grass", "aliases": ["grass", "grass block", "green"] },
+      { "canonical": "Trees", "aliases": ["trees", "tree", "wood", "logs", "leaves"] },
+      { "canonical": "Stone", "aliases": ["stone", "rock", "cobblestone", "mountain", "mountains"] },
+      { "canonical": "Water", "aliases": ["water", "waterfall", "river", "lake", "ocean"] },
+      { "canonical": "Sky", "aliases": ["sky", "blue sky", "clouds", "sun"] },
+      { "canonical": "Pickaxe", "aliases": ["pickaxe", "pick", "tools", "shovel", "axe", "torch"] },
+      { "canonical": "Dirt", "aliases": ["dirt", "sand", "blocks", "cube", "cubes"] },
+      { "canonical": "Animals", "aliases": ["animals", "pig", "sheep", "cow", "steve", "player"] }
+    ]
+  },
+  {
+    "id": "gaming-gta-v-trailer-16",
+    "title": "Grand Theft Auto V – Official Trailer",
+    "youtubeId": "QkkoHAzjnUs",
+    "startSeconds": 0,
+    "endSeconds": 18,
+    "prompt": "Name something you see on the beach in the GTA V trailer",
+    "hint": "Why did I move here? I guess it was the weather.",
+    "category": "YouTube & Gaming",
+    "tier": "medium",
+    "validAnswers": [
+      { "canonical": "Ocean", "aliases": ["ocean", "water", "waves", "sea"] },
+      { "canonical": "Beach", "aliases": ["beach", "sand", "shore"] },
+      { "canonical": "Palm Trees", "aliases": ["palm trees", "palm tree", "trees"] },
+      { "canonical": "People", "aliases": ["people", "joggers", "runners", "swimmers", "crowd"] },
+      { "canonical": "Lifeguard Tower", "aliases": ["lifeguard tower", "tower", "pier", "buildings", "city"] },
+      { "canonical": "Sky", "aliases": ["sky", "blue sky", "clouds", "sun", "sunlight"] },
+      { "canonical": "Dog", "aliases": ["dog", "dogs", "pet", "jet ski", "boat"] }
+    ]
+  },
+  {
+    "id": "gaming-zelda-botw-17",
+    "title": "Zelda: Breath of the Wild – Official Switch Trailer",
+    "youtubeId": "zw47_q9wbBE",
+    "startSeconds": 0,
+    "endSeconds": 18,
+    "prompt": "Name a landscape feature visible in this Breath of the Wild opening",
+    "hint": "Tight 4-feature Hyrule panorama",
+    "category": "YouTube & Gaming",
+    "tier": "narrow",
+    "validAnswers": [
+      { "canonical": "Mountains", "aliases": ["mountains", "mountain", "cliffs", "volcano", "peaks"] },
+      { "canonical": "Grass", "aliases": ["grass", "hills", "meadow", "field", "plains"] },
+      { "canonical": "Trees", "aliases": ["trees", "tree", "forest", "woods", "ruins"] },
+      { "canonical": "Sky", "aliases": ["sky", "clouds", "water", "lake", "river", "sun"] }
+    ]
+  },
+  {
+    "id": "gk-costa-rica-4k-18",
+    "title": "Costa Rica in 4K HDR – Rainforest Wildlife",
+    "youtubeId": "LXb3EKWsInQ",
+    "startSeconds": 12,
+    "endSeconds": 30,
+    "prompt": "Name a colour visible in this 4K tropical rainforest clip",
+    "hint": "Vivid jungle greens, wildlife, and tropical hues",
+    "category": "General Knowledge",
+    "tier": "wide",
+    "validAnswers": [
+      { "canonical": "Green", "aliases": ["green", "light green", "dark green", "lime", "emerald"] },
+      { "canonical": "Yellow", "aliases": ["yellow", "gold"] },
+      { "canonical": "Red", "aliases": ["red", "crimson", "scarlet"] },
+      { "canonical": "Blue", "aliases": ["blue", "light blue", "cyan", "sky blue"] },
+      { "canonical": "Orange", "aliases": ["orange"] },
+      { "canonical": "Brown", "aliases": ["brown", "tan", "bark"] },
+      { "canonical": "Black", "aliases": ["black", "dark"] },
+      { "canonical": "White", "aliases": ["white", "grey", "gray", "mist"] }
+    ]
+  },
+  {
+    "id": "gk-nasa-mars-perseverance-19",
+    "title": "NASA: Perseverance Rover Descent on Mars",
+    "youtubeId": "4czjS9h4Fpg",
+    "startSeconds": 15,
+    "endSeconds": 33,
+    "prompt": "Name something visible during NASA's Mars rover descent",
+    "hint": "Real footage from the Martian sky",
+    "category": "General Knowledge",
+    "tier": "medium",
+    "validAnswers": [
+      { "canonical": "Parachute", "aliases": ["parachute", "chute", "canopy"] },
+      { "canonical": "Red & White Stripes", "aliases": ["stripes", "red", "white", "orange", "pattern", "code"] },
+      { "canonical": "Cables", "aliases": ["cables", "ropes", "straps", "lines", "strings", "tethers"] },
+      { "canonical": "Mars Surface", "aliases": ["mars", "surface", "red planet", "ground", "rocks", "dust", "craters"] },
+      { "canonical": "Spacecraft", "aliases": ["spacecraft", "rover", "heat shield", "metal", "camera", "sky"] }
+    ]
+  },
+  {
+    "id": "gk-apollo-11-moonwalk-20",
+    "title": "NASA: Restored Apollo 11 Moonwalk",
+    "youtubeId": "S9HdPi9Ikhk",
+    "startSeconds": 15,
+    "endSeconds": 33,
+    "prompt": "Name something visible on the Moon in this Apollo 11 footage",
+    "hint": "Tight 4-element lunar surface pool",
+    "category": "General Knowledge",
+    "tier": "narrow",
+    "validAnswers": [
+      { "canonical": "Astronaut", "aliases": ["astronaut", "astronauts", "spacesuit", "neil armstrong", "buzz aldrin", "suit"] },
+      { "canonical": "Moon Surface", "aliases": ["moon", "lunar surface", "dust", "ground", "craters", "footprints", "rocks"] },
+      { "canonical": "Lunar Lander", "aliases": ["lander", "lunar lander", "lunar module", "eagle", "spaceship", "ladder", "flag"] },
+      { "canonical": "Black Sky", "aliases": ["black sky", "space", "darkness", "shadow", "shadows", "black"] }
+    ]
+  }
+]
