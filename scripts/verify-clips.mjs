@@ -22,11 +22,13 @@ const CONCURRENCY = 6;
 function validateSchema(clips) {
   const errors = [];
   const seenIds = new Set();
+  const seenVideos = new Set();
 
   if (!Array.isArray(clips)) {
     return ['data/clips.json must be a JSON array'];
   }
 
+  if (!clips.length) errors.push("Clip pack is empty");
   clips.forEach((clip, idx) => {
     const label = `Clip #${idx + 1} (${clip?.id ?? 'unknown'})`;
     if (!clip || typeof clip !== 'object') {
@@ -50,13 +52,20 @@ function validateSchema(clips) {
       errors.push(`${label}: invalid youtubeId "${clip.youtubeId}" (must be 11 valid chars)`);
     }
 
+    if (seenVideos.has(clip.youtubeId)) errors.push(`${label}: duplicate YouTube video ${clip.youtubeId}`);
+    seenVideos.add(clip.youtubeId);
+    if (Object.values(clip).some(value => typeof value === 'string' && /\/shorts\//i.test(value))) {
+      errors.push(`${label}: Shorts URLs are not allowed`);
+    }
+
     if (
       typeof clip.startSeconds !== 'number' ||
       typeof clip.endSeconds !== 'number' ||
       !Number.isFinite(clip.startSeconds) ||
       !Number.isFinite(clip.endSeconds) ||
       clip.startSeconds < 0 ||
-      clip.startSeconds >= clip.endSeconds
+      clip.endSeconds - clip.startSeconds < 10 ||
+      clip.endSeconds - clip.startSeconds > 20
     ) {
       errors.push(
         `${label}: invalid timestamps startSeconds=${clip.startSeconds}, endSeconds=${clip.endSeconds}`
@@ -82,12 +91,17 @@ function validateSchema(clips) {
         })`
       );
     } else {
+      const bounds = { wide: [8, 12], medium: [5, 7], narrow: [3, 4] }[clip.tier];
+      const count = new Set(clip.validAnswers.map(a => a?.canonical?.toString().trim().toLowerCase())).size;
+      if (bounds && (count < bounds[0] || count > bounds[1] || count !== clip.validAnswers.length)) {
+        errors.push(`${label}: expected ${bounds.join('–')} distinct answers for ${clip.tier}`);
+      }
       clip.validAnswers.forEach((entry, aIdx) => {
         if (!entry || typeof entry.canonical !== 'string' || !entry.canonical.trim()) {
           errors.push(`${label}: validAnswers[${aIdx}] missing canonical`);
         }
-        if (!Array.isArray(entry?.aliases)) {
-          errors.push(`${label}: validAnswers[${aIdx}] aliases must be an array`);
+        if (!Array.isArray(entry?.aliases) || entry.aliases.some(a => typeof a !== "string" || !a.trim() || a !== a.toLowerCase())) {
+          errors.push(`${label}: validAnswers[${aIdx}] aliases must be an array of lowercase terms`);
         }
       });
     }
@@ -111,6 +125,9 @@ async function checkYouTubeOEmbed(youtubeId, attempt = 1) {
 
     if (res.status === 200) {
       const data = await res.json();
+      if (!(Number(data.width) > Number(data.height) && Number(data.height) > 0)) {
+        return { ok: false, status: 200, reason: `non-landscape embed ${data.width}x${data.height}` };
+      }
       return { ok: true, status: 200, title: data?.title ?? '' };
     }
 
@@ -160,7 +177,7 @@ function printSummaryTable(clips) {
   const totals = { wide: 0, medium: 0, narrow: 0, total: 0 };
 
   for (const clip of clips) {
-    if (!byCategory[clip.category]) continue;
+    if (!clip || !Object.hasOwn(byCategory, clip.category)) continue;
     if (VALID_TIERS.includes(clip.tier)) {
       byCategory[clip.category][clip.tier] += 1;
       totals[clip.tier] += 1;

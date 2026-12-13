@@ -260,6 +260,44 @@ describe('RoomManager game state machine', () => {
     expect(latestState!.players.filter((p) => p.alive)).toHaveLength(2);
   });
 
+  it('plays every distinct video before repeating, including after Play Again', () => {
+    const clips = Array.from({ length: 18 }, (_, i) => ({
+      ...MOCK_CLIPS[i % 3], id: `clip-${i}`, youtubeId: `v${String(i).padStart(10, '0')}`,
+    }));
+    const duplicate = { ...clips[0], id: 'alternate-cut' };
+    const manager = new RoomManager({
+      clipStore: createMockClipStore([...clips, duplicate]),
+      onStateChange: () => {},
+    });
+    const { code } = manager.createRoom('host');
+    const players = ['Ada', 'Bo'].map((name) => manager.joinPlayer(code, name, name).player);
+    const ids = new Set<string>();
+    const videos = new Set<string>();
+    manager.startGame(code);
+    for (let i = 0; i < clips.length; i++) {
+      const clip = manager.getRoomState(code)!.currentClip!;
+      expect(ids.has(clip.id)).toBe(false);
+      expect(videos.has(clip.youtubeId)).toBe(false);
+      ids.add(clip.id);
+      videos.add(clip.youtubeId);
+      manager.hostSkipPhase(code);
+      manager.hostSkipPhase(code);
+      manager.clipFinished(code);
+      const finishGame = i === 8;
+      for (const player of players) {
+        manager.submitAnswer(code, player.id, finishGame ? 'same' : player.name);
+      }
+      manager.advanceFromReveal(code);
+      if (finishGame) {
+        expect(manager.getRoomState(code)!.phase).toBe('GAME_OVER');
+        manager.returnToLobby(code);
+        manager.startGame(code);
+      }
+    }
+    expect(videos.has(manager.getRoomState(code)!.currentClip!.youtubeId)).toBe(true);
+    manager.returnToLobby(code);
+  });
+
   it('filters clips by enabledCategories and prevents disabling all categories', () => {
     let latestState: RoomStatePublic | null = null;
     const manager = new RoomManager({

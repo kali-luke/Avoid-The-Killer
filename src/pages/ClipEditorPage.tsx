@@ -511,7 +511,7 @@ export function ClipEditorPage({ onNavigate }: ClipEditorPageProps) {
             )}
           </div>
 
-          {/* Right: Side-by-Side Rapid Curation Form + Always-Visible 9:16 Live Preview */}
+          {/* Right: Side-by-Side Rapid Curation Form + Always-Visible 16:9 Live Preview */}
           <form onSubmit={handleSave} className="game-card" style={{ padding: '1.35rem 1.45rem' }}>
             {/* Editor Header Bar with Audit Controls */}
             <div
@@ -579,7 +579,7 @@ export function ClipEditorPage({ onNavigate }: ClipEditorPageProps) {
               </div>
             )}
 
-            {/* Side-by-Side Workspace: Left Form Fields | Right Live 9:16 Shorts Preview */}
+            {/* Side-by-Side Workspace: Left Form Fields | Right Live 16:9 Preview */}
             <div className="editor-workspace">
               {/* Left Column: All Form Controls */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', minWidth: 0 }}>
@@ -587,14 +587,14 @@ export function ClipEditorPage({ onNavigate }: ClipEditorPageProps) {
                 <div style={{ display: 'grid', gridTemplateColumns: '2fr 0.85fr 0.85fr', gap: '0.75rem', alignItems: 'end' }}>
                   <div>
                     <label className="heading" style={{ display: 'block', fontSize: '0.76rem', color: 'var(--ink)', marginBottom: '0.32rem' }}>
-                      YOUTUBE SHORTS URL OR VIDEO ID
+                      YOUTUBE URL OR VIDEO ID
                     </label>
                     <input
                       className="game-input mono"
                       style={{ padding: '0.68rem 0.9rem', fontSize: '0.94rem' }}
                       value={youtubeInput}
                       onChange={(e) => handleYouTubeInputChange(e.target.value)}
-                      placeholder="Paste youtube.com/shorts/... or ID"
+                      placeholder="YouTube watch URL or video ID"
                       required
                     />
                   </div>
@@ -857,7 +857,7 @@ export function ClipEditorPage({ onNavigate }: ClipEditorPageProps) {
                 </div>
               </div>
 
-              {/* Right Column: Always-Visible Live 9:16 YouTube Shorts Preview */}
+              {/* Right Column: Always-Visible Live 16:9 YouTube Preview */}
               <div className="editor-preview-col">
                 <div
                   style={{
@@ -869,7 +869,7 @@ export function ClipEditorPage({ onNavigate }: ClipEditorPageProps) {
                   }}
                 >
                   <span className="sticker-badge sticker-ink" style={{ fontSize: '0.7rem' }}>
-                    LIVE 9:16 PREVIEW
+                    LIVE 16:9 PREVIEW
                   </span>
                   {parsedYtId && endSeconds > startSeconds && (
                     <button
@@ -892,7 +892,6 @@ export function ClipEditorPage({ onNavigate }: ClipEditorPageProps) {
                       startSeconds={startSeconds}
                       endSeconds={endSeconds}
                       autoPlay={false}
-                      aspectRatio="9/16"
                       hideFooterCard
                     />
                   </div>
@@ -900,10 +899,10 @@ export function ClipEditorPage({ onNavigate }: ClipEditorPageProps) {
                   <div className="editor-preview-empty">
                     <Film size={38} strokeWidth={2.2} />
                     <div className="heading" style={{ fontSize: '1rem', color: '#fffdf7' }}>
-                      Paste a YouTube Shorts URL
+                      Paste a YouTube URL
                     </div>
                     <p style={{ margin: 0, fontSize: '0.8rem', color: 'rgba(255, 253, 247, 0.72)', lineHeight: 1.4 }}>
-                      The live 9:16 preview loads automatically as soon as you paste any YouTube or Shorts link.
+                      The live 16:9 preview loads automatically as soon as you paste any YouTube link.
                     </p>
                   </div>
                 )}

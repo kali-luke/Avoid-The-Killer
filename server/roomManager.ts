@@ -49,7 +49,8 @@ interface RoomInternal {
   currentKillerId: string | null;
   lastKillerId: string | null;
   currentClip: ClipDefinition | null;
-  usedClipIds: string[];
+  usedClipIds: Set<string>;
+  usedYoutubeIds: Set<string>;
   submissions: Map<string, string>;
   phaseStartedAt: number;
   phaseEndsAt: number | null;
@@ -174,7 +175,8 @@ export class RoomManager {
       currentKillerId: null,
       lastKillerId: null,
       currentClip: null,
-      usedClipIds: [],
+      usedClipIds: new Set(),
+      usedYoutubeIds: new Set(),
       submissions: new Map(),
       phaseStartedAt: Date.now(),
       phaseEndsAt: null,
@@ -350,7 +352,6 @@ export class RoomManager {
 
     this.clearTimers(room);
     room.roundNumber = 0;
-    room.usedClipIds = [];
     room.lastKillerId = null;
     room.winnerId = null;
     room.history = [];
@@ -399,9 +400,14 @@ export class RoomManager {
     const categoryPool = allClips.filter((c) => enabledSet.has(c.category));
     const eligiblePool = categoryPool.length > 0 ? categoryPool : allClips;
 
-    let unused = eligiblePool.filter((c) => !room.usedClipIds.includes(c.id));
+    let unused = eligiblePool.filter(
+      (clip) => !room.usedClipIds.has(clip.id) && !room.usedYoutubeIds.has(clip.youtubeId)
+    );
     if (unused.length === 0) {
-      room.usedClipIds = [];
+      for (const clip of eligiblePool) {
+        room.usedClipIds.delete(clip.id);
+        room.usedYoutubeIds.delete(clip.youtubeId);
+      }
       unused = [...eligiblePool];
     }
 
@@ -414,31 +420,14 @@ export class RoomManager {
           ? ['medium', 'wide', 'narrow']
           : ['narrow', 'medium', 'wide'];
 
-    // First pass: prefer clips matching tier priority AND validAnswers.length >= aliveCount + 1
-    for (const tier of tierPriority) {
-      const matching = unused.filter(
-        (c) => c.tier === tier && c.validAnswers.length >= minDesiredAnswers
-      );
-      if (matching.length > 0) {
-        const chosen = matching[Math.floor(Math.random() * matching.length)];
-        room.usedClipIds.push(chosen.id);
-        return chosen;
-      }
-    }
-
-    // Second pass: relax N + 1 requirement if no clip meets it, keeping tier priority
-    for (const tier of tierPriority) {
-      const matching = unused.filter((c) => c.tier === tier);
-      if (matching.length > 0) {
-        const chosen = matching[Math.floor(Math.random() * matching.length)];
-        room.usedClipIds.push(chosen.id);
-        return chosen;
-      }
-    }
-
-    const fallback = unused[Math.floor(Math.random() * unused.length)];
-    room.usedClipIds.push(fallback.id);
-    return fallback;
+    const enoughAnswers = unused.filter((clip) => clip.validAnswers.length >= minDesiredAnswers);
+    const pool = enoughAnswers.length ? enoughAnswers : unused;
+    const preferredTier = tierPriority.find((tier) => pool.some((clip) => clip.tier === tier));
+    const candidates = preferredTier ? pool.filter((clip) => clip.tier === preferredTier) : pool;
+    const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+    room.usedClipIds.add(chosen.id);
+    room.usedYoutubeIds.add(chosen.youtubeId);
+    return chosen;
   }
 
   private startNextRound(room: RoomInternal): void {

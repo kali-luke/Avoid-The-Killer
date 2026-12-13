@@ -24,7 +24,7 @@ import { sound } from '../lib/sound';
 import { getCategoryMeta } from '../lib/categories';
 import { QrCodeBox } from '../components/QrCodeBox';
 import { KillerRoller } from '../components/KillerRoller';
-import { YouTubeClipPlayer, type YouTubeClipPlayerHandle } from '../components/YouTubeClipPlayer';
+import { YouTubeClipPlayer } from '../components/YouTubeClipPlayer';
 
 interface TvHostPageProps {
   initialRoomCode?: string;
@@ -76,7 +76,6 @@ export function TvHostPage({ initialRoomCode, onNavigate }: TvHostPageProps) {
   const [nowMs, setNowMs] = useState(Date.now());
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const categoriesRef = useRef<HTMLDivElement | null>(null);
-  const clipPlayerRef = useRef<YouTubeClipPlayerHandle | null>(null);
   const prevPhaseRef = useRef<string | null>(null);
   const prevKillerRevealedRef = useRef<boolean>(false);
   const lastCountdownSecRef = useRef<number | null>(null);
@@ -867,96 +866,30 @@ export function TvHostPage({ initialRoomCode, onNavigate }: TvHostPageProps) {
           );
         })()}
 
-        {/* ================= PHASE: CLIP (9:16 YouTube Shorts Stage) ================= */}
         {room.phase === 'CLIP' && room.currentClip && (() => {
-          const catMeta = getCategoryMeta(room.currentClip.category);
-          const killerIsGhost = Boolean(currentKiller && !currentKiller.alive);
+          const category = getCategoryMeta(room.currentClip.category);
+          const finish = () => socket.emit('tv:clipEnded', { code: room.code });
           return (
-            <div className="tv-phase-stage clip-shorts-layout">
-              {/* Top Zone: Full-Width Topic Header */}
+            <div className="tv-phase-stage clip-layout">
               <div className="game-card-sm clip-topic-header">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-                  <span className="sticker-badge sticker-cyan" style={{ fontSize: '0.72rem', padding: '0.24rem 0.68rem' }}>
-                    TOPIC
-                  </span>
-                  <span className={`sticker-badge ${catMeta.badgeClass}`} style={{ fontSize: '0.72rem', padding: '0.24rem 0.68rem' }}>
-                    {catMeta.emoji} {catMeta.label}
-                  </span>
-                </div>
-                <div
-                  className="heading"
-                  style={{
-                    fontSize: 'clamp(1.35rem, 2.5vw, 2.05rem)',
-                    color: 'var(--ink)',
-                    lineHeight: 1.15,
-                  }}
-                >
-                  {room.currentClip.prompt}
-                </div>
+                <span className={`sticker-badge ${category.badgeClass}`}>
+                  {category.emoji} {category.label}
+                </span>
+                <strong className="heading">{room.currentClip.prompt}</strong>
               </div>
-
-              {/* Main Stage: Left Killer Spotlight | Center 9:16 Shorts | Right Host Controls */}
-              <div className="clip-shorts-stage">
-                {/* Left Panel: Unmistakable Killer Spotlight Card */}
-                <div className="clip-side-col">
-                  {currentKiller && (
-                    <div
-                      className={`game-card clip-killer-spotlight${
-                        killerIsGhost ? ' clip-killer-spotlight-ghost' : ''
-                      } anim-pop`}
-                    >
-                      <div className="clip-killer-spotlight-eyebrow">
-                        {killerIsGhost ? '👻 GHOST KILLER' : '🔪 THIS ROUND\'S KILLER'}
-                      </div>
-                      <div className="clip-killer-spotlight-avatar">{currentKiller.avatar}</div>
-                      <div className="display-title clip-killer-spotlight-name">
-                        {currentKiller.name}
-                      </div>
-                      <p className="clip-killer-spotlight-sub">
-                        Do NOT match their answer!
-                      </p>
-                    </div>
-                  )}
-                </div>
-
-                {/* Center Panel: 9:16 Vertical YouTube Shorts Bezel */}
-                <div className="clip-shorts-center">
-                  <YouTubeClipPlayer
-                    ref={clipPlayerRef}
-                    youtubeId={room.currentClip.youtubeId}
-                    startSeconds={room.currentClip.startSeconds}
-                    endSeconds={room.currentClip.endSeconds}
-                    autoPlay
-                    aspectRatio="9/16"
-                    hideFooterCard
-                    onEnded={() => socket.emit('tv:clipEnded', { code: room.code })}
-                    onSkip={() => socket.emit('tv:clipEnded', { code: room.code })}
-                  />
-                </div>
-
-                {/* Right Panel: Clean Stacked Host Controls */}
-                <div className="clip-side-col">
-                  <div className="game-card clip-controls-card">
-                    <div className="clip-controls-eyebrow">HOST CONTROLS</div>
-                    <button
-                      type="button"
-                      className="game-btn game-btn-cream"
-                      style={{ width: '100%' }}
-                      onClick={() => clipPlayerRef.current?.replay()}
-                    >
-                      <RotateCcw size={18} /> REPLAY CLIP
-                    </button>
-                    <button
-                      type="button"
-                      className="game-btn game-btn-cyan game-btn-lg"
-                      style={{ width: '100%', padding: '1rem 1.2rem', fontSize: '1.08rem' }}
-                      onClick={() => socket.emit('tv:clipEnded', { code: room.code })}
-                    >
-                      START ANSWERS →
-                    </button>
-                  </div>
-                </div>
-              </div>
+              <YouTubeClipPlayer
+                youtubeId={room.currentClip.youtubeId}
+                startSeconds={room.currentClip.startSeconds}
+                endSeconds={room.currentClip.endSeconds}
+                onEnded={finish}
+                onSkip={finish}
+                showHostControls
+                footerLeft={currentKiller && (
+                  <span className={`clip-killer-banner${currentKiller.alive ? '' : ' clip-killer-banner-ghost'}`}>
+                    {currentKiller.alive ? '🔪 KILLER' : '👻 GHOST KILLER'}: {currentKiller.avatar} {currentKiller.name}
+                  </span>
+                )}
+              />
             </div>
           );
         })()}

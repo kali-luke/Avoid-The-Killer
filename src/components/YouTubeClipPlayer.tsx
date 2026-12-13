@@ -1,10 +1,10 @@
-import { forwardRef, type ReactNode, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { forwardRef, type ReactNode, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { Play, RotateCcw, SkipForward, AlertTriangle } from 'lucide-react';
 
 interface YouTubePlayerInstance {
   playVideo: () => void;
   pauseVideo: () => void;
-  seekTo: (seconds: number, allowSeekAhead: boolean) => void;
+  loadVideoById: (clip: { videoId: string; startSeconds: number; endSeconds: number }) => void;
   getCurrentTime: () => number;
   getPlayerState: () => number;
   destroy: () => void;
@@ -12,11 +12,12 @@ interface YouTubePlayerInstance {
 
 interface YTNamespace {
   Player: new (
-    elementId: string,
+    element: HTMLElement,
     options: {
       videoId: string;
       playerVars?: Record<string, string | number>;
       events?: {
+        onAutoplayBlocked?: () => void;
         onReady?: (e: { target: YouTubePlayerInstance }) => void;
         onStateChange?: (e: { data: number; target: YouTubePlayerInstance }) => void;
         onError?: (e: { data: number }) => void;
@@ -119,7 +120,6 @@ interface YouTubeClipPlayerProps {
   showHostControls?: boolean;
   onSkip?: () => void;
   footerLeft?: ReactNode;
-  aspectRatio?: '16/9' | '9/16';
   hideFooterCard?: boolean;
 }
 
@@ -133,14 +133,12 @@ export const YouTubeClipPlayer = forwardRef<YouTubeClipPlayerHandle, YouTubeClip
     showHostControls = false,
     onSkip,
     footerLeft,
-    aspectRatio = '16/9',
     hideFooterCard = false,
   },
   ref
 ) {
   const videoId = useMemo(() => extractYouTubeVideoId(youtubeId), [youtubeId]);
-  const reactId = useId().replace(/:/g, '');
-  const containerId = `yt-player-${reactId}`;
+  const mountRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YouTubePlayerInstance | null>(null);
   const endedFiredRef = useRef(false);
   const onEndedRef = useRef(onEnded);
@@ -148,7 +146,7 @@ export const YouTubeClipPlayer = forwardRef<YouTubeClipPlayerHandle, YouTubeClip
 
   const duration = Math.max(1, endSeconds - startSeconds);
   const [elapsed, setElapsed] = useState(0);
-  const [status, setStatus] = useState<'loading' | 'playing' | 'needsClick' | 'ended' | 'error'>(
+  const [status, setStatus] = useState<'loading' | 'ready' | 'playing' | 'needsClick' | 'ended' | 'error'>(
     'loading'
   );
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -163,6 +161,13 @@ export const YouTubeClipPlayer = forwardRef<YouTubeClipPlayerHandle, YouTubeClip
     let progressInterval: number | null = null;
     let autoplayCheckTimeout: number | null = null;
 
+    const clearAutoplayCheck = () => {
+      if (autoplayCheckTimeout !== null) {
+        clearTimeout(autoplayCheckTimeout);
+        autoplayCheckTimeout = null;
+      }
+    };
+
     loadYouTubeApi()
       .then((YT) => {
         if (cancelled) return;
@@ -176,11 +181,16 @@ export const YouTubeClipPlayer = forwardRef<YouTubeClipPlayerHandle, YouTubeClip
           playerRef.current = null;
         }
 
-        const player = new YT.Player(containerId, {
+        if (!mountRef.current) return;
+        const target = document.createElement('div');
+        mountRef.current.replaceChildren(target);
+        const player = new YT.Player(target, {
           videoId,
           playerVars: {
             autoplay: autoPlay ? 1 : 0,
-            controls: 1,
+            controls: 0,
+            disablekb: 1,
+            iv_load_policy: 3,
             start: startSeconds,
             end: endSeconds,
             rel: 0,
@@ -192,7 +202,8 @@ export const YouTubeClipPlayer = forwardRef<YouTubeClipPlayerHandle, YouTubeClip
           events: {
             onReady: (e) => {
               if (cancelled) return;
-              e.target.seekTo(startSeconds, true);
+              const iframe = mountRef.current?.querySelector('iframe');
+              if (iframe) iframe.tabIndex = -1;
               if (autoPlay) {
                 e.target.playVideo();
                 autoplayCheckTimeout = window.setTimeout(() => {
@@ -207,18 +218,22 @@ export const YouTubeClipPlayer = forwardRef<YouTubeClipPlayerHandle, YouTubeClip
                   }
                 }, 2600);
               } else {
-                setStatus('needsClick');
+                setStatus('ready');
               }
+            },
+            onAutoplayBlocked: () => {
+              clearAutoplayCheck();
+              if (!cancelled) setStatus('needsClick');
             },
             onStateChange: (e) => {
               if (cancelled) return;
               if (e.data === YT.PlayerState.PLAYING) {
+                clearAutoplayCheck();
                 setStatus('playing');
-                if (autoplayCheckTimeout) {
-                  clearTimeout(autoplayCheckTimeout);
-                  autoplayCheckTimeout = null;
-                }
+              } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.BUFFERING) {
+                setStatus((current) => (current === 'playing' ? 'loading' : current));
               } else if (e.data === YT.PlayerState.ENDED) {
+                clearAutoplayCheck();
                 setElapsed(duration);
                 setStatus('ended');
                 if (!endedFiredRef.current) {
@@ -228,6 +243,7 @@ export const YouTubeClipPlayer = forwardRef<YouTubeClipPlayerHandle, YouTubeClip
               }
             },
             onError: (e) => {
+              clearAutoplayCheck();
               if (cancelled) return;
               const code = e.data;
               const reason =
@@ -267,6 +283,7 @@ export const YouTubeClipPlayer = forwardRef<YouTubeClipPlayerHandle, YouTubeClip
         }, 120);
       })
       .catch((err) => {
+        clearAutoplayCheck();
         if (!cancelled) {
           setErrorMsg((err as Error).message || 'Could not load YouTube player.');
           setStatus('error');
@@ -275,8 +292,8 @@ export const YouTubeClipPlayer = forwardRef<YouTubeClipPlayerHandle, YouTubeClip
 
     return () => {
       cancelled = true;
+      clearAutoplayCheck();
       if (progressInterval) clearInterval(progressInterval);
-      if (autoplayCheckTimeout) clearTimeout(autoplayCheckTimeout);
       if (playerRef.current) {
         try {
           playerRef.current.destroy();
@@ -286,23 +303,14 @@ export const YouTubeClipPlayer = forwardRef<YouTubeClipPlayerHandle, YouTubeClip
         playerRef.current = null;
       }
     };
-  }, [videoId, startSeconds, endSeconds, autoPlay, containerId, duration]);
-
-  const handleManualPlay = () => {
-    if (!playerRef.current) return;
-    endedFiredRef.current = false;
-    playerRef.current.seekTo(startSeconds, true);
-    playerRef.current.playVideo();
-    setStatus('playing');
-  };
+  }, [videoId, startSeconds, endSeconds, autoPlay, duration]);
 
   const handleReplay = () => {
     if (!playerRef.current) return;
     endedFiredRef.current = false;
     setElapsed(0);
-    playerRef.current.seekTo(startSeconds, true);
-    playerRef.current.playVideo();
-    setStatus('playing');
+    setStatus('loading');
+    playerRef.current.loadVideoById({ videoId, startSeconds, endSeconds });
   };
 
   useImperativeHandle(ref, () => ({
@@ -310,86 +318,87 @@ export const YouTubeClipPlayer = forwardRef<YouTubeClipPlayerHandle, YouTubeClip
   }));
 
   const pct = Math.min(100, Math.max(0, (elapsed / duration) * 100));
-  const isVertical = aspectRatio === '9/16';
 
   return (
-    <div className={isVertical ? 'yt-shorts-wrap' : 'yt-landscape-wrap'}>
-      {/* Video Bezel */}
-      <div className={isVertical ? 'yt-shorts-bezel' : 'yt-landscape-bezel'}>
-        <div id={containerId} style={{ width: '100%', height: '100%' }} />
+    <div className="yt-landscape-wrap">
+      <div className="yt-stage">
+        <div className="yt-landscape-bezel">
+          <div ref={mountRef} className={`yt-picture${status === 'playing' ? ' is-playing' : ''}`} />
+          <div className="yt-shield" aria-hidden="true" />
 
-        {status === 'needsClick' && (
-          <div
-            onClick={handleManualPlay}
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background: 'rgba(17, 17, 24, 0.78)',
-              backdropFilter: 'blur(4px)',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '0.85rem',
-              padding: '1rem',
-              textAlign: 'center',
-              cursor: 'pointer',
-              zIndex: 4,
-            }}
-          >
-            <button type="button" className="game-btn game-btn-crimson game-btn-lg anim-pop">
-              <Play size={22} fill="currentColor" /> PLAY CLIP
-            </button>
-            <span className="sticker-badge sticker-gold" style={{ whiteSpace: 'normal', textAlign: 'center' }}>
-              Tap to start playback with audio
-            </span>
-          </div>
-        )}
+          {(status === 'needsClick' || status === 'ready') && (
+            <div
+              onClick={handleReplay}
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'rgba(17, 17, 24, 0.78)',
+                backdropFilter: 'blur(4px)',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '0.85rem',
+                padding: '1rem',
+                textAlign: 'center',
+                cursor: 'pointer',
+                zIndex: 20,
+              }}
+            >
+              <button type="button" className="game-btn game-btn-crimson game-btn-sm anim-pop">
+                <Play size={22} fill="currentColor" /> {status === 'ready' ? 'PREVIEW CLIP' : 'PLAY CLIP'}
+              </button>
+              <span className="sticker-badge sticker-gold" style={{ whiteSpace: 'normal', textAlign: 'center' }}>
+                Tap to start playback with audio
+              </span>
+            </div>
+          )}
 
-        {status === 'error' && (
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background: 'rgba(17, 17, 24, 0.94)',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '0.85rem',
-              padding: '1.1rem',
-              textAlign: 'center',
-              zIndex: 5,
-            }}
-          >
-            <div className="game-card" style={{ padding: '1.25rem 1.35rem', maxWidth: 420 }}>
-              <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.45rem' }}>
-                <AlertTriangle size={34} color="var(--crimson)" />
-              </div>
-              <div className="heading" style={{ fontSize: '1.15rem', marginBottom: '0.35rem' }}>
-                Unable to Embed Clip
-              </div>
-              <p style={{ color: 'var(--ink-soft)', margin: '0 0 0.85rem', fontSize: '0.88rem' }}>
-                {errorMsg}
-              </p>
-              <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-                <a
-                  href={`https://www.youtube.com/shorts/${videoId}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="game-btn game-btn-cream game-btn-sm"
-                >
-                  Open on YouTube ↗
-                </a>
-                {onSkip && (
-                  <button type="button" className="game-btn game-btn-crimson game-btn-sm" onClick={onSkip}>
-                    <SkipForward size={15} /> Start Answers
-                  </button>
-                )}
+          {status === 'error' && (
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'rgba(17, 17, 24, 0.94)',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '0.85rem',
+                padding: '1.1rem',
+                textAlign: 'center',
+                zIndex: 20,
+              }}
+            >
+              <div className="game-card" style={{ padding: '1.25rem 1.35rem', maxWidth: 420 }}>
+                <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.45rem' }}>
+                  <AlertTriangle size={34} color="var(--crimson)" />
+                </div>
+                <div className="heading" style={{ fontSize: '1.15rem', marginBottom: '0.35rem' }}>
+                  Unable to Embed Clip
+                </div>
+                <p style={{ color: 'var(--ink-soft)', margin: '0 0 0.85rem', fontSize: '0.88rem' }}>
+                  {errorMsg}
+                </p>
+                <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+                  <a
+                    href={`https://www.youtube.com/watch?v=${videoId}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="game-btn game-btn-cream game-btn-sm"
+                  >
+                    Open on YouTube ↗
+                  </a>
+                  {onSkip && (
+                    <button type="button" className="game-btn game-btn-crimson game-btn-sm" onClick={onSkip}>
+                      <SkipForward size={15} /> Start Answers
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       {/* Smooth Visual Progress Bar (No Timer Pill) */}
@@ -418,11 +427,11 @@ export const YouTubeClipPlayer = forwardRef<YouTubeClipPlayerHandle, YouTubeClip
           {showHostControls && (
             <div style={{ display: 'flex', gap: '0.55rem' }}>
               <button type="button" className="game-btn game-btn-cream game-btn-sm" onClick={handleReplay}>
-                <RotateCcw size={15} /> Replay
+                <RotateCcw size={15} /> REPLAY
               </button>
               {onSkip && (
                 <button type="button" className="game-btn game-btn-cyan game-btn-sm" onClick={onSkip}>
-                  <SkipForward size={15} /> Start Answers
+                  <SkipForward size={15} /> START ANSWERS →
                 </button>
               )}
             </div>
